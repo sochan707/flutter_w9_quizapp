@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../../widgets/app_button.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key, required this.title, required this.onStartPresssed});
 
   final String title;
   final VoidCallback onStartPresssed;
+
+  const WelcomeScreen({super.key, required this.title, required this.onStartPresssed});
 
   @override
   Widget build(BuildContext context) {
