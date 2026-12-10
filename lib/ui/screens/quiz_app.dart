@@ -27,9 +27,9 @@ class _QuizAppState extends State<QuizApp> {
       case Pages.welcome:
         return WelcomeScreen(title: widget.quizService.quiz.title, onStartPresssed: onStartPressed);
       case Pages.question:
-        return QuestionScreen(onAnswerSelected: onAnswerSelected);
+        return QuestionScreen(onAnswerSelected: onAnswerSelected, question: widget.quizService.quiz.questions[currentQuestionId]);
       case Pages.result:
-        return ResultScreen(onReStartPressed: onReStartPressed);
+        return ResultScreen(onReStartPressed: onReStartPressed, seletedAnswers: playerAnswer, questions: widget.quizService.quiz.questions);
     }
   }
 
@@ -38,7 +38,6 @@ class _QuizAppState extends State<QuizApp> {
     setState(() {
       currentPage = Pages.question;
     });
-    
   }
 
     void onAnswerSelected(String answer) {
@@ -58,6 +57,7 @@ class _QuizAppState extends State<QuizApp> {
     void onReStartPressed() {
     // todo: Navigate to the welcome screen
     setState(() {
+      playerAnswer = [];
       currentQuestionId = 0;
       currentPage = Pages.welcome;
     });
